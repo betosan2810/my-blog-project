@@ -21,7 +21,12 @@ def create_app(config_class=Config):
 
     db.init_app(app)
     migrate.init_app(app, db)
-    CORS(app)  # Cho phép frontend gọi API
+    CORS(
+        app,
+        resources={
+            r"/api/*": {"origins": ["http://localhost:3000", "http://127.0.0.1:3000"]}
+        },
+    )
 
     # Đăng ký các Blueprints
     from .api.posts import posts_bp

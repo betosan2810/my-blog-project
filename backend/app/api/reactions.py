@@ -46,6 +46,20 @@ def add_or_toggle_reaction():
 
 
 # ==========================
+# DELETE /api/reactions/<user_id>/<post_id>
+# ==========================
+@reactions_bp.route("/<int:user_id>/<int:post_id>", methods=["DELETE"])
+def delete_reaction(user_id, post_id):
+    reaction = Reaction.query.filter_by(user_id=user_id, post_id=post_id).first()
+    if not reaction:
+        return jsonify({"error": "Không có cảm xúc để xóa"}), 404
+
+    db.session.delete(reaction)
+    db.session.commit()
+    return jsonify({"message": "Đã xóa cảm xúc"}), 200
+
+
+# ==========================
 # GET /api/reactions/<post_id>
 # ==========================
 @reactions_bp.route("/<int:post_id>", methods=["GET"])
