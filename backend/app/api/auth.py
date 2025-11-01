@@ -53,7 +53,7 @@ def login():
         {
             "sub": str(user.id),
             "iat": datetime.utcnow(),
-            "exp": datetime.utcnow() + timedelta(hours=24),  # Token hết hạn sau 24 giờ
+            "exp": datetime.utcnow() + timedelta(days=30),  # Token hết hạn sau 24 giờ
         },
         os.environ.get("SECRET_KEY"),
         algorithm="HS256",

@@ -13,6 +13,7 @@ interface Post {
   title: string;
   content: string;
   author?: string;
+  author_id?: number;
   created_at?: string;
   image_urls?: string[];
 }
@@ -54,7 +55,12 @@ export default function HomePage() {
         ) : posts.length > 0 ? (
           <div className="space-y-6">
             {posts.map((post) => (
-              <PostCard key={post.id} {...post} />
+              <PostCard
+                key={post.id}
+                {...post}
+                authorId={post.author_id ?? 0}
+                onPostDeleted={(deletedId) => setPosts((prev) => prev.filter((p) => p.id !== deletedId))}
+              />
             ))}
           </div>
         ) : (
